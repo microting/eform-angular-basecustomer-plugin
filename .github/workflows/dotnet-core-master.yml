@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: eform-angular-basecustomer-plugin
     - name: Extract branch name
@@ -17,8 +18,8 @@ jobs:
       run: echo "BRANCH=$(echo ${GITHUB_REF#refs/heads/})" >> $GITHUB_OUTPUT
     - name: 'Preparing Frontend checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
-        fetch-depth: 0
         repository: microting/eform-angular-frontend
         ref: ${{ steps.extract_branch.outputs.BRANCH }}
         path: eform-angular-frontend
@@ -46,6 +47,7 @@ jobs:
     runs-on: ubuntu-24.04 # Playwright cannot install chromium on ubuntu-latest (26.04) yet, see microting/eform-angular-frontend#8222
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: eform-angular-basecustomer-plugin
     - name: Extract branch name
@@ -76,8 +78,8 @@ jobs:
         node-version: 22
     - name: 'Preparing Frontend checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
-        fetch-depth: 0
         repository: microting/eform-angular-frontend
         ref: ${{ steps.extract_branch.outputs.BRANCH }}
         path: eform-angular-frontend
@@ -154,6 +156,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
     - name: Create docker network
       run: docker network create --driver bridge --attachable data
     - name: Start MariaDB
